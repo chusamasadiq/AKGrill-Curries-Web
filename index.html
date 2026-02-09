@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK Grill & Curries | Best Food Deals</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #ff4e50, #f9d423);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    /* DEAL CARDS */
+    .deals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #fff, #ffe9e9);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-top: 10px;
+      font-size: 1.3rem;
+      color: #ff4e50;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #555;
+      margin: 10px 0 15px;
+    }
+
+    /* VIEW BUTTON */
+    .view-btn {
+      margin-top: 12px;
+      padding: 10px 22px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .view-btn:hover {
+      background: #ff4e50;
+      transform: scale(1.05);
+    }
+
+    /* DETAILS SECTION */
+    .details {
+      background: #fff0f0;
+      padding: 50px 20px;
+      margin-top: 50px;
+      display: none;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .details h2 {
+      text-align: center;
+      color: #ff4e50;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .details h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #ff4e50;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .details ul {
+      list-style: none;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      padding: 0 10px;
+    }
+
+    .details li {
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .details li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #ff4e50;
+      font-weight: bold;
+    }
+
+    .deal-name {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+      font-size: 1.2rem;
+    }
+
+    .deal-price {
+      font-weight: bold;
+      margin-top: 8px;
+      color: white;
+      background: #ff4e50;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media(max-width:600px){
+      .card img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🔥 AK Grill & Curries | Best Food Deals Today 🔥</h1>
+    <p>Fresh Burgers, Pizzas & Kebab Meals at Special Prices</p>
+  </header>
+
+  <!-- DEAL CARDS -->
+  <section class="container">
+    <h2 class="section-title">Our Special Offers</h2>
+
+    <div class="deals">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65">
+        <h3>Pizza Deals</h3>
+        <p>Best value family meals</p>
+        <button class="view-btn" onclick="showDeal('pizza')">View Details</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+        <h3>Burger Meal</h3>
+        <p>Juicy burgers & fries</p>
+        <button class="view-btn" onclick="showDeal('burger')">View Details</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1708782341231-426344114ace?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+        <h3>Kebab Meal</h3>
+        <p>Seekh & chicken kebabs</p>
+        <button class="view-btn" onclick="showDeal('kebab')">View Details</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DETAILS SECTION -->
+  <section id="dealDetails" class="details">
+    <h2 id="dealTitle"></h2>
+    <ul id="dealList"></ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+  <p>© 2026 AK Grill & Curries | Fresh • Hot • Tasty 🍕🍔</p>
+  <p style="font-size:0.9rem; margin-top:5px;">
+    Developed by <a href="https://chusama.dev/" target="_blank" style="color:#ff4e50; text-decoration:none;">ChUsama</a>
+  </p>
+</footer>
+  <!-- JAVASCRIPT -->
+  <script>
+    const data = {
+      pizza: {
+        title: "🍕 Pizza Deals",
+        deals: [
+          { name: "Pizza Deal 1", items: ["3 × 12 Inch Pizzas","Large Fries","1.5 Litre Pepsi"], price: "£20.00" },
+          { name: "Pizza Deal 2", items: ["2 × 12 Inch Pizzas","Regular Fries","1.5 Litre Pepsi"], price: "£16.00" },
+          { name: "Pizza Deal 3", items: ["1 × 12 Inch Pizzas","Small Fries","2 Pepsi Drinks"], price: "£10.00" }
+        ]
+      },
+
+      burger: {
+        title: "🍔 Burger Meal",
+        deals: [
+          { name: "Burger Meal 1", items: ["Chicken Burger","Fries","Soft Drink"], price: "£18.00" },
+          { name: "Burger Meal 2", items: ["Spicy Chicken Burger","Fries","Soft Drink"], price: "£18.00" }
+        ]
+      },
+
+      kebab: {
+        title: "🥙 Kebab Meal",
+        deals: [
+          { name: "Kebab Meal 1", items: ["Donner Kebab","Chips","Soft Drink"], price: "£6.00" },
+          { name: "Kebab Meal 2", items: ["Chicken Kebab","Chips","Soft Drink"], price: "£6.50" },
+          { name: "Kebab Meal 3", items: ["Donner Kebab + Naan","Chips","Soft Drink"], price: "£6.50" },
+          { name: "Kebab Meal 4", items: ["Chicken Kebab + Naan","Chips","Soft Drink"], price: "£7.00" }
+        ]
+      }
+    };
+
+    function showDeal(type) {
+      const title = document.getElementById("dealTitle");
+      const list = document.getElementById("dealList");
+      const section = document.getElementById("dealDetails");
+
+      title.innerText = data[type].title;
+
+      list.innerHTML = data[type].deals.map(deal => `
+        <li class="deal-name">${deal.name}</li>
+        ${deal.items.map(item => `<li>${item}</li>`).join("")}
+        <li class="deal-price">${deal.price}</li>
+        <br>
+      `).join("");
+
+      section.style.display = "block";
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
